@@ -1,0 +1,338 @@
+/* =====================================================
+   style.css — PetJoy Subscription & Appointment System
+   All visual styling: colors, layout, cards, buttons.
+   ===================================================== */
+
+
+/* ---- 1. BASIC RESET ----
+   Remove default spacing from all elements */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---- 2. BODY ----
+   Set the font and background for the whole page */
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f4ff;
+  color: #333;
+}
+
+
+/* =====================================================
+   3. NAVBAR (Top navigation bar)
+   ===================================================== */
+.navbar {
+  background: #0057d9;
+  padding: 14px 24px;
+  display: flex;               /* Put logo and buttons side by side */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;             /* Wrap to next row on small screens */
+  gap: 10px;
+}
+
+.navbar .logo {
+  color: white;
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.navbar button {
+  background: rgba(255, 255, 255, 0.15); /* Semi-transparent white */
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 7px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Hover and active button styles */
+.navbar button:hover,
+.navbar button.active {
+  background: white;
+  color: #0057d9;
+}
+
+
+/* =====================================================
+   4. PAGES (Sections that show/hide)
+   ===================================================== */
+.page {
+  display: none;               /* All pages hidden by default */
+  padding: 30px 20px;
+  max-width: 1000px;
+  margin: auto;                /* Center the page content */
+}
+
+/* Only the page with class "active" is shown */
+.page.active {
+  display: block;
+}
+
+/* Common heading and subtext styles */
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 6px;
+  color: #0057d9;
+}
+
+p.sub {
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+
+/* =====================================================
+   5. CARDS GRID (Responsive card layout)
+   ===================================================== */
+.grid {
+  display: grid;
+  /* Auto fill: at least 230px wide each, grow to fill space */
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+/* Individual card box */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.card h3   { font-size: 1rem; margin: 8px 0 5px; }
+.card p    { font-size: 0.85rem; color: #666; }
+.card .price { font-size: 1.2rem; font-weight: bold; color: #0057d9; margin: 10px 0; }
+.card .icon  { font-size: 2rem; }
+
+
+/* =====================================================
+   6. BADGES (Small colorful label tags)
+   ===================================================== */
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+/* Badge color variants */
+.blue   { background: #dbeafe; color: #1d4ed8; }
+.green  { background: #dcfce7; color: #15803d; }
+.yellow { background: #fef9c3; color: #a16207; }
+.pink   { background: #fce7f3; color: #9d174d; }
+
+
+/* =====================================================
+   7. BUTTONS
+   ===================================================== */
+.btn {
+  padding: 9px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.btn-blue  { background: #0057d9; color: white; }
+.btn-green { background: #16a34a; color: white; }
+.btn-red   { background: #dc2626; color: white; }
+.btn-gray  { background: #e5e7eb; color: #333; }
+
+.btn:hover { opacity: 0.85; }
+
+
+/* =====================================================
+   8. FORM ELEMENTS
+   ===================================================== */
+.form-box {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 520px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #333;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1.5px solid #ccc;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+
+/* =====================================================
+   9. BILL SUMMARY BOX
+   ===================================================== */
+.summary {
+  background: #eff6ff;
+  border: 1.5px solid #bfdbfe;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 16px;
+}
+
+.summary p     { font-size: 0.95rem; margin: 5px 0; }
+.summary .total { font-size: 1.4rem; font-weight: bold; color: #0057d9; margin-top: 10px; }
+
+
+/* =====================================================
+   10. TABLES (Admin dashboard)
+   ===================================================== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.07);
+}
+
+th {
+  background: #0057d9;
+  color: white;
+  padding: 12px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+td {
+  padding: 11px 12px;
+  font-size: 0.88rem;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+tr:hover { background: #f8fafc; }
+
+
+/* =====================================================
+   11. HERO SECTION (Home page banner)
+   ===================================================== */
+.hero {
+  background: linear-gradient(135deg, #0057d9, #7c3aed);
+  color: white;
+  border-radius: 16px;
+  padding: 40px 30px;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.hero h1 { font-size: 2rem; margin-bottom: 10px; }
+.hero p  { font-size: 1rem; opacity: 0.9; margin-bottom: 20px; }
+
+/* Small stat cards inside the hero */
+.hero-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+
+.hero-card {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.hero-card .num { font-size: 1.8rem; font-weight: bold; }
+.hero-card .lbl { font-size: 0.82rem; opacity: 0.9; }
+
+
+/* =====================================================
+   12. APPOINTMENT CARDS (My Appointments page)
+   ===================================================== */
+.apt-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.apt-info h4 { font-size: 1rem; margin-bottom: 4px; }
+.apt-info p  { font-size: 0.85rem; color: #666; margin: 2px 0; }
+
+
+/* =====================================================
+   13. STAT BOXES (Admin KPI numbers)
+   ===================================================== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.stat-box {
+  background: white;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.07);
+}
+
+.stat-num { font-size: 2rem; font-weight: bold; color: #0057d9; }
+.stat-lbl { font-size: 0.82rem; color: #666; margin-top: 4px; }
+
+
+/* =====================================================
+   14. ORDER TRACKING STEPS
+   ===================================================== */
+.steps {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+
+.step { text-align: center; }
+
+/* Circle dot for each step */
+.step .dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin: 0 auto 4px;
+}
+
+/* Green dot = completed step */
+.step.done   .dot { background: #16a34a; color: white; }
+/* Blue dot  = current/active step */
+.step.active .dot { background: #0057d9; color: white; }
+
+.step .lbl { font-size: 0.75rem; color: #666; }
+
+/* Horizontal line connecting steps */
+.line      { flex: 1; height: 3px; background: #e5e7eb; min-width: 20px; }
+.line.done { background: #16a34a; }

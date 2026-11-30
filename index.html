@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetJoy – Pet Subscription & Appointment System</title>
+
+  <!--
+    Link to our separate CSS file (style.css).
+    All colors, layouts, and card styles are written there.
+  -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- =====================================================
+     NAVBAR — Top navigation bar.
+     Each button calls showPage() from script.js
+     ===================================================== -->
+<nav class="navbar">
+  <div class="logo">🐾 PetJoy</div>
+
+  <div style="display:flex; gap:8px; flex-wrap:wrap;">
+    <button onclick="showPage('home')"         id="nb-home"         class="active">🏠 Home</button>
+    <button onclick="showPage('services')"     id="nb-services">    🩺 Services</button>
+    <button onclick="showPage('book')"         id="nb-book">        📅 Book Appointment</button>
+    <button onclick="showPage('appointments')" id="nb-appointments">📋 My Appointments</button>
+    <button onclick="showPage('subscribe')"    id="nb-subscribe">   🎁 Subscribe Box</button>
+    <button onclick="showPage('mysubs')"       id="nb-mysubs">      📦 My Boxes</button>
+    <button onclick="showPage('admin')"        id="nb-admin">       ⚙️ Admin</button>
+  </div>
+</nav>
+
+
+<!-- =====================================================
+     PAGE 1: HOME
+     ===================================================== -->
+<div id="page-home" class="page active">
+
+  <!-- Hero Banner -->
+  <div class="hero">
+    <h1>🐾 PetJoy – All-in-One Pet Care</h1>
+    <p>Book vet & grooming appointments AND subscribe automated food, toy & accessory boxes!</p>
+    <div>
+      <button class="btn btn-gray"  onclick="showPage('services')"  style="margin:6px;">Book Appointment 🩺</button>
+      <button class="btn btn-green" onclick="showPage('subscribe')" style="margin:6px;">Build Subscription Box 🎁</button>
+    </div>
+
+    <!-- Stats Strip -->
+    <div class="hero-cards">
+      <div class="hero-card"><div class="num">12,000+</div><div class="lbl">Happy Pet Parents</div></div>
+      <div class="hero-card"><div class="num">45+</div>    <div class="lbl">Vets & Groomers</div></div>
+      <div class="hero-card"><div class="num">99%</div>    <div class="lbl">On-Time Delivery</div></div>
+      <div class="hero-card"><div class="num">FREE</div>   <div class="lbl">Shipping on All Boxes</div></div>
+    </div>
+  </div>
+
+  <!-- How It Works -->
+  <h2>How It Works</h2>
+  <p class="sub">Two simple services, one convenient platform.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🩺</div>
+      <h3>1. Book Appointments</h3>
+      <p>Choose a vet, groomer, or trainer → Pick a date & time → Done!</p>
+    </div>
+    <div class="card">
+      <div class="icon">🎁</div>
+      <h3>2. Subscribe Boxes</h3>
+      <p>Pick food, toy & accessory → Choose weekly / monthly → Get auto-delivered!</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔔</div>
+      <h3>3. Get Reminders</h3>
+      <p>System automatically reminds you before every appointment and delivery.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📋</div>
+      <h3>4. Track Everything</h3>
+      <p>View your appointment history, prescriptions, and parcel delivery stages.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     PAGE 2: SERVICES & PROVIDERS
+     ===================================================== -->
+<div id="page-services" class="page">
+
+  <h2>🩺 Available Pet Care Services</h2>
+  <p class="sub">Browse services and book with verified providers. All prices in ₹.</p>
+
+  <div class="grid">
+    <div class="card">
+      <div class="icon">🩺</div>
+      <span class="badge blue">30 mins</span>
+      <h3>Vet Consultation</h3>
+      <p>Full health checkup, weight, dental & ear check by licensed vet.</p>
+      <div class="price">₹699</div>
+      <button class="btn btn-blue" onclick="quickBook('Vet Consultation', 699)">Book Now</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">💉</div>
+      <span class="badge green">20 mins</span>
+      <h3>Vaccination</h3>
+      <p>Rabies, DHPP for dogs / Tricat for cats + deworming.</p>
+      <div class="price">₹899</div>
+      <button class="btn btn-blue" onclick="quickBook('Vaccination', 899)">Book Now</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">✂️</div>
+      <span class="badge pink">60 mins</span>
+      <h3>Full Grooming & Spa</h3>
+      <p>Bath, blow dry, nail clipping, ear cleaning, and styling.</p>
+      <div class="price">₹1,199</div>
+      <button class="btn btn-blue" onclick="quickBook('Full Grooming & Spa', 1199)">Book Now</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🎾</div>
+      <span class="badge yellow">45 mins</span>
+      <h3>Dog Training</h3>
+      <p>Leash walking, obedience commands, barking & anxiety correction.</p>
+      <div class="price">₹1,499</div>
+      <button class="btn btn-blue" onclick="quickBook('Dog Training', 1499)">Book Now</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🦷</div>
+      <span class="badge blue">35 mins</span>
+      <h3>Dental Cleaning</h3>
+      <p>Ultrasonic plaque removal and gum infection check.</p>
+      <div class="price">₹799</div>
+      <button class="btn btn-blue" onclick="quickBook('Dental Cleaning', 799)">Book Now</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">🏡</div>
+      <span class="badge green">Full Day</span>
+      <h3>Pet Boarding</h3>
+      <p>Supervised daycare with 3 meals and live video updates.</p>
+      <div class="price">₹999</div>
+      <button class="btn btn-blue" onclick="quickBook('Pet Boarding', 999)">Book Now</button>
+    </div>
+  </div>
+
+  <!-- Providers -->
+  <h2 style="margin-top:30px;">👨‍⚕️ Verified Care Providers</h2>
+  <p class="sub">All providers are licensed and rated by real pet parents.</p>
+  <div class="grid">
+    <div class="card">
+      <div class="icon">👨‍⚕️</div>
+      <span class="badge blue">Senior Vet</span>
+      <h3>Dr. Rajesh Sharma</h3>
+      <p>BVSc & AH, MVSc • 12 Years Exp • Indiranagar, Bengaluru</p>
+      <p><strong>⭐ 4.9</strong> (340 reviews)</p>
+      <button class="btn btn-blue" style="margin-top:10px;" onclick="quickBook('Vet Consultation', 699)">Book Slot</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">👩‍⚕️</div>
+      <span class="badge blue">Feline Specialist</span>
+      <h3>Dr. Ananya Sen</h3>
+      <p>MVSc, Certified Feline Practitioner • 8 Years Exp • Koramangala</p>
+      <p><strong>⭐ 4.8</strong> (215 reviews)</p>
+      <button class="btn btn-blue" style="margin-top:10px;" onclick="quickBook('Vaccination', 899)">Book Slot</button>
+    </div>
+
+    <div class="card">
+      <div class="icon">💇</div>
+      <span class="badge pink">Master Groomer</span>
+      <h3>Priya Nair</h3>
+      <p>International Certified Groomer • 6 Years Exp • Whitefield</p>
+      <p><strong>⭐ 4.9</strong> (410 reviews)</p>
+      <button class="btn btn-blue" style="margin-top:10px;" onclick="quickBook('Full Grooming & Spa', 1199)">Book Slot</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     PAGE 3: BOOK APPOINTMENT FORM
+     ===================================================== -->
+<div id="page-book" class="page">
+
+  <h2>📅 Book a Pet Care Appointment</h2>
+  <p class="sub">Fill in the form below and click Confirm Booking.</p>
+
+  <div class="form-box">
+
+    <label>Your Pet's Name:</label>
+    <input type="text" id="bkPetName" placeholder="e.g. Bruno, Bella, Max">
+
+    <label>Select Service:</label>
+    <select id="bkService" onchange="updateFee()">
+      <option value="Vet Consultation|699">🩺 Vet Consultation – ₹699</option>
+      <option value="Vaccination|899">💉 Vaccination – ₹899</option>
+      <option value="Full Grooming & Spa|1199">✂️ Full Grooming & Spa – ₹1,199</option>
+      <option value="Dog Training|1499">🎾 Dog Training – ₹1,499</option>
+      <option value="Dental Cleaning|799">🦷 Dental Cleaning – ₹799</option>
+      <option value="Pet Boarding|999">🏡 Pet Boarding – ₹999</option>
+    </select>
+
+    <label>Choose Provider / Doctor:</label>
+    <select id="bkProvider">
+      <option>Dr. Rajesh Sharma (Vet – Indiranagar)</option>
+      <option>Dr. Ananya Sen (Vet – Koramangala)</option>
+      <option>Priya Nair (Groomer – Whitefield)</option>
+      <option>Vikram Rathore (Trainer – HSR Layout)</option>
+    </select>
+
+    <label>Appointment Date:</label>
+    <input type="date" id="bkDate">
+
+    <label>Time Slot:</label>
+    <select id="bkTime">
+      <option>09:30 AM</option>
+      <option>11:00 AM</option>
+      <option>02:30 PM</option>
+      <option>04:00 PM</option>
+      <option>06:00 PM</option>
+    </select>
+
+    <label>Symptoms / Notes (optional):</label>
+    <textarea id="bkNotes" rows="2" placeholder="e.g. Annual checkup due, ear scratching..."></textarea>
+
+    <!-- Live Fee Preview -->
+    <div class="summary">
+      <p>Service Fee: <strong id="feeDisplay">₹699</strong></p>
+      <p style="color:#16a34a; font-size:0.85rem;">✓ Appointment automatically confirmed on booking</p>
+    </div>
+
+    <button class="btn btn-blue" style="margin-top:16px; width:100%;" onclick="bookAppointment()">
+      Confirm Booking 📅
+    </button>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     PAGE 4: MY APPOINTMENTS (Service History)
+     ===================================================== -->
+<div id="page-appointments" class="page">
+
+  <h2>📋 My Appointments & Service History</h2>
+  <p class="sub">View your booked sessions and cancel if needed.</p>
+
+  <!--
+    This div is empty on load.
+    JavaScript fills it with appointment cards when the page opens.
+  -->
+  <div id="aptList">
+    <p style="color:#999;">No appointments yet. Click <strong>"Book Appointment"</strong> to get started!</p>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     PAGE 5: SUBSCRIBE — Build Subscription Box
+     ===================================================== -->
+<div id="page-subscribe" class="page">
+
+  <h2>🎁 Build Your Automated Subscription Box</h2>
+  <p class="sub">Pick food, toy & accessory → choose frequency → get auto-delivered with discounts!</p>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px; flex-wrap:wrap;">
+
+    <!-- LEFT: Form to select items -->
+    <div class="form-box" style="max-width:100%;">
+
+      <label>Your Pet's Name:</label>
+      <input type="text" id="sbPetName" value="Max" placeholder="e.g. Max, Luna, Rocky">
+
+      <label>Pet Type:</label>
+      <select id="sbPetType" onchange="updateBoxOptions()">
+        <option value="dog">🐶 Dog</option>
+        <option value="cat">🐱 Cat</option>
+      </select>
+
+      <label>🍖 Choose Pet Food:</label>
+      <select id="sbFood" onchange="calcBill()">
+        <option value="Royal Canin Dog Food (4kg)|2450">Royal Canin Dog Food (4kg) – ₹2,450</option>
+        <option value="Pedigree Puppy Kibble (3kg)|1350">Pedigree Puppy Kibble (3kg) – ₹1,350</option>
+      </select>
+
+      <label>🧸 Choose Toy:</label>
+      <select id="sbToy" onchange="calcBill()">
+        <option value="KONG Rubber Chew Toy|899">KONG Rubber Chew Toy – ₹899</option>
+        <option value="Cotton Rope Tug Toy|349">Cotton Rope Tug Toy – ₹349</option>
+      </select>
+
+      <label>🦺 Choose Accessory:</label>
+      <select id="sbAcc" onchange="calcBill()">
+        <option value="Heavy-Duty Dog Harness and Leash|799">Heavy-Duty Harness & Leash – ₹799</option>
+        <option value="Deshedding Slicker Brush|499">Deshedding Slicker Brush – ₹499</option>
+      </select>
+
+      <label>Delivery Frequency (choose your discount):</label>
+      <select id="sbFreq" onchange="calcBill()">
+        <option value="weekly|15">⚡ Weekly (Every 7 days) — 15% OFF</option>
+        <option value="biweekly|10">📦 Bi-Weekly (Every 14 days) — 10% OFF</option>
+        <option value="monthly|5" selected>🗓️ Monthly (Every 30 days) — 5% OFF</option>
+      </select>
+
+      <label>Delivery Address:</label>
+      <input type="text" id="sbAddress" value="Flat 402, Green Glen Layout, Bengaluru">
+    </div>
+
+    <!-- RIGHT: Live Price Summary -->
+    <div class="summary" style="align-self:start;">
+      <h3 style="color:#0057d9; margin-bottom:14px;">📦 Box Bill Summary</h3>
+
+      <p id="sbPetLine">For: <strong>Max (Dog)</strong></p>
+
+      <hr style="margin:10px 0; border-color:#bfdbfe;">
+
+      <p>🍖 Food:      <strong id="s-food">₹0</strong></p>
+      <p>🧸 Toy:       <strong id="s-toy">₹0</strong></p>
+      <p>🦺 Accessory: <strong id="s-acc">₹0</strong></p>
+
+      <hr style="margin:10px 0; border-color:#bfdbfe;">
+
+      <p>Items Total:              <strong id="s-sub">₹0</strong></p>
+      <p style="color:#16a34a;">Subscription Discount: <strong id="s-disc">-₹0 (5%)</strong></p>
+      <p style="color:#16a34a;">Shipping: <strong>FREE</strong></p>
+
+      <div class="total" id="s-total">₹0</div>
+      <p style="font-size:0.82rem; color:#666;" id="s-freq">Auto-billed every 30 days</p>
+
+      <button class="btn btn-green" style="margin-top:16px; width:100%;" onclick="saveBox()">
+        Start Subscription 🚀
+      </button>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- =====================================================
+     PAGE 6: MY SUBSCRIPTION BOXES
+     ===================================================== -->
+<div id="page-mysubs" class="page">
+
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+    <div>
+      <h2>📦 My Active Subscription Boxes</h2>
+      <p class="sub" style="margin:0;">Pause, resume, or cancel your recurring deliveries.</p>
+    </div>
+    <button class="btn btn-blue" onclick="showPage('subscribe')">+ Add New Box</button>
+  </div>
+
+  <!--
+    This div is filled by JavaScript (renderSubscriptions function in script.js)
+  -->
+  <div id="subList">
+    <p style="color:#999;">No subscriptions yet. Click <strong>"Subscribe Box"</strong> to build one!</p>
+  </div>
+
+  <!-- Order Tracking Demo -->
+  <div class="card" style="margin-top:24px;">
+    <h3>🚚 Latest Order Tracking – #ORD-9102 (Max's Monthly Box)</h3>
+
+    <!-- 4-stage delivery tracker -->
+    <div class="steps" style="margin-top:14px;">
+      <div class="step done">   <div class="dot">✓</div>  <div class="lbl">Order Billed</div>  </div>
+      <div class="line done"></div>
+      <div class="step done">   <div class="dot">✓</div>  <div class="lbl">Box Packed</div>   </div>
+      <div class="line done"></div>
+      <div class="step active"> <div class="dot">🚚</div> <div class="lbl">Out for Delivery</div> </div>
+      <div class="line"></div>
+      <div class="step">        <div class="dot">4</div>  <div class="lbl">Delivered</div>    </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- =====================================================
+     PAGE 7: ADMIN DASHBOARD
+     ===================================================== -->
+<div id="page-admin" class="page">
+
+  <h2>⚙️ Admin & Automation Dashboard</h2>
+  <p class="sub">Monitor revenue, subscriptions, and appointments. Run the automated billing engine.</p>
+
+  <!-- KPI Metric Boxes -->
+  <div class="stats">
+    <div class="stat-box">
+      <div class="stat-num" id="adMRR">₹0</div>
+      <div class="stat-lbl">Monthly Revenue (MRR)</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" id="adSubs">0</div>
+      <div class="stat-lbl">Active Subscriptions</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num" id="adApts">0</div>
+      <div class="stat-lbl">Total Appointments</div>
+    </div>
+  </div>
+
+  <!-- Automated Engine Button -->
+  <div class="card" style="background:#1e1b4b; color:white; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; margin-bottom:24px;">
+    <div>
+      <h3 style="margin-bottom:6px;">⚡ Automated Renewal Engine</h3>
+      <p style="font-size:0.88rem; opacity:0.85;">
+        Click to simulate the billing cycle — charges subscriptions, advances next delivery dates!
+      </p>
+    </div>
+    <button class="btn" style="background:#f59e0b; color:white; white-space:nowrap;" onclick="runEngine()">
+      ▶ Run Engine Cycle
+    </button>
+  </div>
+
+  <!-- Appointments Registry Table -->
+  <h3 style="margin-bottom:10px;">📋 Appointments Registry</h3>
+  <div style="overflow-x:auto; margin-bottom:24px;">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Pet</th>
+          <th>Service</th>
+          <th>Provider</th>
+          <th>Date</th>
+          <th>Fee</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="adAptBody">
+        <tr>
+          <td colspan="7" style="text-align:center; color:#999; padding:20px;">No appointments yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Subscriptions Registry Table -->
+  <h3 style="margin-bottom:10px;">📦 Subscriptions Registry</h3>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Pet</th>
+          <th>Food Item</th>
+          <th>Frequency</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Next Delivery</th>
+        </tr>
+      </thead>
+      <tbody id="adSubBody">
+        <tr>
+          <td colspan="7" style="text-align:center; color:#999; padding:20px;">No subscriptions yet.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+<!--
+  Link to our separate JavaScript file (script.js).
+  This is placed at the bottom so the HTML loads first,
+  then JavaScript reads and controls the page elements.
+-->
+<script src="script.js"></script>
+
+</body>
+</html>
